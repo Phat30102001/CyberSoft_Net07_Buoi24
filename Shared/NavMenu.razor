@@ -1,0 +1,142 @@
+@namespace buoi18.Shared
+
+<ul class="nav justify-content-center  ">
+    @* kiem tra @page khớp với href 100% thì thêm class text-danger vào cho các navlink tuong ứng *@
+    @* NavLinkMatch.All: url phải khớp toàn bộ thì mới active
+    NavLinkMatch.Prefix : khớp phần đầu là được active
+    /about 
+    /about/12 
+    /about/12/hello
+    /abo/12/hello
+    
+     *@
+    
+    <NavLink class="nav-link" activeClass="active-nav text-danger" Match="NavLinkMatch.All" href="/" aria-current="page">Home
+    </NavLink>
+    <NavLink class="nav-link" activeClass="active-nav text-danger" Match="NavLinkMatch.All" href="/infor?name=nga">Infor
+    </NavLink>
+    <NavLink class="nav-link" activeClass="active-nav text-danger" Match="NavLinkMatch.Prefix" href="/about">About</NavLink>
+    <NavLink class="nav-link" activeClass="active-nav text-danger" Match="NavLinkMatch.All" href="/contact">Contact</NavLink>
+    <NavLink class="nav-link" activeClass="active-nav text-danger" Match="NavLinkMatch.All" href="/product">PRODUCTS</NavLink>
+    <NavLink class="nav-link" activeClass="active-nav text-danger" Match="NavLinkMatch.All" href="/admin">adminS</NavLink>
+    <li class="nav-item dropdown">
+        <NavLink
+        ActiveClass="active-nav text-danger" Match="NavLinkMatch.Prefix"
+            class="nav-link dropdown-toggle"
+            data-bs-toggle="dropdown"
+            href="/component"
+            role="button"
+            aria-haspopup="true"
+            aria-expanded="false"
+            >Component</NavLink>
+        <div class="dropdown-menu">
+            <NavLink ActiveClass="active-nav text-danger" Match="NavLinkMatch.All" class="dropdown-item" href="/component/parent">Parent</NavLink>
+    
+            <NavLink ActiveClass="active-nav text-danger" Match="NavLinkMatch.All" class="dropdown-item" href="/component/list-car">List car</NavLink>
+            <NavLink ActiveClass="active-nav text-danger" Match="NavLinkMatch.All" class="dropdown-item" href="/component/even-callback">Event callback</NavLink>
+            <NavLink ActiveClass="active-nav text-danger" Match="NavLinkMatch.All" class="dropdown-item" href="/component/ref">Ref</NavLink>
+        </div>
+    </li>
+    @* onway *@
+    <li class="nav-item dropdown">
+        <NavLink
+        ActiveClass="active-nav text-danger" Match="NavLinkMatch.Prefix"
+            class="nav-link dropdown-toggle"
+            data-bs-toggle="dropdown"
+            href="/oneway"
+            role="button"
+            aria-haspopup="true"
+            aria-expanded="false"
+            >oneway</NavLink>
+        <div class="dropdown-menu">
+            <NavLink ActiveClass="active-nav text-danger" Match="NavLinkMatch.All" class="dropdown-item" href="/oneway/couter">Couter</NavLink>
+            <NavLink ActiveClass="active-nav text-danger" Match="NavLinkMatch.All" class="dropdown-item" href="/oneway/product">product</NavLink>
+        </div>
+    </li>
+    @* twoway *@
+     <li class="nav-item dropdown">
+        <NavLink
+        ActiveClass="active-nav text-danger" Match="NavLinkMatch.Prefix"
+            class="nav-link dropdown-toggle"
+            data-bs-toggle="dropdown"
+            href="/twoway"
+            role="button"
+            aria-haspopup="true"
+            aria-expanded="false"
+            >twoway</NavLink>
+        <div class="dropdown-menu">
+            <NavLink ActiveClass="active-nav text-danger" Match="NavLinkMatch.All" class="dropdown-item" href="/twoway/register">Register</NavLink>
+        </div>
+    </li>
+    @* Bai tap *@
+     <li class="nav-item dropdown">
+        <NavLink
+        ActiveClass="active-nav text-danger" Match="NavLinkMatch.Prefix"
+            class="nav-link dropdown-toggle"
+            data-bs-toggle="dropdown"
+            href="/baitap"
+            role="button"
+            aria-haspopup="true"
+            aria-expanded="false"
+            >Bài tập</NavLink>
+        <div class="dropdown-menu">
+            <NavLink ActiveClass="active-nav text-danger" Match="NavLinkMatch.All" class="dropdown-item" href="/baitap/change-car">Change Car</NavLink>
+            <NavLink ActiveClass="active-nav text-danger" Match="NavLinkMatch.All" class="dropdown-item" href="/baitap/changebg">Change BG</NavLink>
+            <NavLink ActiveClass="active-nav text-danger" Match="NavLinkMatch.All" class="dropdown-item" href="/baitap/todo">To do</NavLink>
+            <NavLink ActiveClass="active-nav text-danger" Match="NavLinkMatch.All" class="dropdown-item" href="/baitap/student-manager">Student Manager</NavLink>
+        </div>
+    </li>
+    @* /lifecycle *@
+     <li class="nav-item dropdown">
+        <NavLink
+        ActiveClass="active-nav text-danger" Match="NavLinkMatch.Prefix"
+            class="nav-link dropdown-toggle"
+            data-bs-toggle="dropdown"
+            href="/lifecycle"
+            role="button"
+            aria-haspopup="true"
+            aria-expanded="false"
+            >lifecycle</NavLink>
+        <div class="dropdown-menu">
+            <NavLink ActiveClass="active-nav text-danger" Match="NavLinkMatch.All" class="dropdown-item" href="/lifecycle/first">First</NavLink>
+            <NavLink ActiveClass="active-nav text-danger" Match="NavLinkMatch.All" class="dropdown-item" href="/lifecycle/param">Parram</NavLink>
+            <NavLink ActiveClass="active-nav text-danger" Match="NavLinkMatch.All" class="dropdown-item" href="/lifecycle/render">render</NavLink>
+            <NavLink ActiveClass="active-nav text-danger" Match="NavLinkMatch.All" class="dropdown-item" href="/lifecycle/dispose">disppose</NavLink>
+            
+        </div>
+    </li>
+    @* /jsinterop *@
+     <li class="nav-item dropdown">
+        <NavLink
+        ActiveClass="active-nav text-danger" Match="NavLinkMatch.Prefix"
+            class="nav-link dropdown-toggle"
+            data-bs-toggle="dropdown"
+            href="/jsinterop"
+            role="button"
+            aria-haspopup="true"
+            aria-expanded="false"
+            >js interop</NavLink>
+        <div class="dropdown-menu">
+            <NavLink ActiveClass="active-nav text-danger" Match="NavLinkMatch.All" class="dropdown-item" href="/jsinterop/alert">Alert</NavLink>
+            <NavLink ActiveClass="active-nav text-danger" Match="NavLinkMatch.All" class="dropdown-item" href="/jsinterop/clipboard">Clipboard</NavLink>
+        </div>
+    </li>
+    @* /signalr *@
+     <li class="nav-item dropdown">
+        <NavLink
+        ActiveClass="active-nav text-danger" Match="NavLinkMatch.Prefix"
+            class="nav-link dropdown-toggle"
+            data-bs-toggle="dropdown"
+            href="/signalr"
+            role="button"
+            aria-haspopup="true"
+            aria-expanded="false"
+            >SignalR</NavLink>
+        <div class="dropdown-menu">
+            <NavLink ActiveClass="active-nav text-danger" Match="NavLinkMatch.All" class="dropdown-item" href="/signalr/counter">Counter</NavLink>
+            <NavLink ActiveClass="active-nav text-danger" Match="NavLinkMatch.All" class="dropdown-item" href="/signalr/board">Board</NavLink>
+            <NavLink ActiveClass="active-nav text-danger" Match="NavLinkMatch.All" class="dropdown-item" href="/signalr/chat">Chat</NavLink>
+        </div>
+    </li>
+
+</ul>

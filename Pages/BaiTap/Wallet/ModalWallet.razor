@@ -1,0 +1,65 @@
+@if (IsVisible)
+{
+    <div class="modal show d-block" tabindex="-1" style="background-color: rgba(0, 0, 0, .5);" @onclick="Close">
+        <div class="modal-dialog modal-dialog-centered" @onclick:stopPropagation="true">
+            <DataAnnotationsValidator />
+            <div class="modal-content rounded-0">
+                <div class="modal-header">
+                    <h5 class="modal-title">@Mode Money</h5>
+                    <button type="button" class="btn-close" aria-label="Close" @onclick="Close"></button>
+                </div>
+
+                <div class="modal-body">
+                    <label for="wallet-amount" class="form-label">Amount</label>
+                    <input id="wallet-amount"
+                           class="form-control rounded-0"
+                           type="text"
+                           inputmode="decimal"
+                           placeholder="Enter amount"
+                           @bind="walletTransaction.MoneyCurrency" />
+                            <ValidationMessage For="@(() => walletTransaction.MoneyCurrency)" />
+                </div>
+
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary rounded-0" @onclick="Close">Close</button>
+                    <button type="button"
+                            class="btn rounded-0 @(Mode == TransactionMode.DEPOSIT ? "btn-success" : "btn-danger")"
+                            @onclick="Submit">
+                        OK
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+}
+
+@code {
+    [Parameter]
+    public bool IsVisible { get; set; }
+
+    [Parameter]
+    public TransactionMode Mode { get; set; } = TransactionMode.DEPOSIT;
+
+    [Parameter]
+    public int MoneyCurrancy { get; set; }=0;
+    [Parameter]
+    public WalletTransaction walletTransaction {get;set;}
+
+    [Parameter]
+    public EventCallback OnClose { get; set; }   
+    
+     [Parameter]
+    public EventCallback<int> OnSubmit { get; set; }
+
+
+    private async Task Close()
+    {
+        MoneyCurrancy = 0;
+        await OnClose.InvokeAsync();
+    }  
+    private async Task Submit()
+    {
+        MoneyCurrancy = 0;
+        await OnSubmit.InvokeAsync(MoneyCurrancy);
+    }
+}

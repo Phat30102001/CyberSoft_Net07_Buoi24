@@ -1,0 +1,74 @@
+@if (IsVisible)
+{
+    <div class="modal show d-block" tabindex="-1" style="background-color: rgba(0, 0, 0, .5);" @onclick="Close">
+        <div class="modal-dialog modal-dialog-centered" @onclick:stopPropagation="true">
+            <div class="modal-content rounded-0">
+                <EditForm Model="@walletTransaction" OnValidSubmit="SubmitAsync">
+                    <DataAnnotationsValidator />
+
+                    <div class="modal-header">
+                        <h5 class="modal-title">@Mode Money</h5>
+                        <button type="button" class="btn-close" aria-label="Close" @onclick="Close"></button>
+                    </div>
+
+                    <div class="modal-body">
+                        <label for="wallet-amount" class="form-label">Amount</label>
+                        <input id="wallet-amount"
+                               class="form-control rounded-0"
+                               type="text"
+                               inputmode="numeric"
+                               placeholder="Enter amount"
+                               @bind="walletTransaction.MoneyCurrency" />
+                        <ValidationMessage For="@(() => walletTransaction.MoneyCurrency)" />
+                    </div>
+
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary rounded-0" @onclick="Close">Close</button>
+                        <button type="submit" class="btn rounded-0 @(Mode == TransactionMode.DEPOSIT ? "btn-success" : "btn-danger")">
+                            OK
+                        </button>
+                    </div>
+                </EditForm>
+            </div>
+        </div>
+    </div>
+}
+
+@code {
+    [Parameter]
+    public bool IsVisible { get; set; }
+
+    [Parameter]
+    public TransactionMode Mode { get; set; } = TransactionMode.DEPOSIT;
+
+    [Parameter]
+    public EventCallback OnClose { get; set; }
+
+    [Parameter]
+    public EventCallback<int> OnSubmit { get; set; }
+
+    private WalletTransaction walletTransaction = new WalletTransaction(TransactionMode.DEPOSIT, 0, "");
+    private bool wasVisible;
+
+    protected override void OnParametersSet()
+    {
+        if (IsVisible && !wasVisible)
+        {
+            walletTransaction = new WalletTransaction(TransactionMode.DEPOSIT, 0, "");
+        }
+
+        wasVisible = IsVisible;
+    }
+
+    private async Task SubmitAsync()
+    {
+        await OnSubmit.InvokeAsync(walletTransaction.MoneyCurrency);
+        await Close();
+    }
+
+    private async Task Close()
+    {
+        walletTransaction = new WalletTransaction(TransactionMode.DEPOSIT, 0, "");
+        await OnClose.InvokeAsync();
+    }
+}

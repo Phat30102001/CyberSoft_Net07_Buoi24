@@ -1,0 +1,117 @@
+@page "/baitap/wallet"
+@using System.Threading.Tasks
+
+<PageTitle>My Wallet</PageTitle>
+@if(@showNotify){ <div class="alert @(hasError ? "alert-danger":"alert-success")">@message</div>
+}
+<div class="container py-4">
+    <div class="bg-dark text-white border p-4 mx-auto" style="max-width: 520px;">
+        <h1 class="wallet-title text-center">My Wallet</h1>
+
+        <div class="wallet-balance-area text-center">
+            <h2 class="wallet-balance mb-1">@moneyCurrency VND</h2>
+            <p class="mb-4">Total balance</p>
+
+            <button class="btn btn-success me-2 px-3" @onclick="OpenDepositForm">
+                Deposit
+            </button>
+            <button class="btn btn-danger px-3" @onclick="OpenWithdrawForm">
+                Withdraw
+            </button>
+        </div>
+
+        <h3 class="wallet-history-title text-center">Transaction History</h3>
+
+        <div class="table-responsive">
+            <table class="wallet-table table table-bordered mb-0">
+                <tbody>
+                    @foreach (var transaction in transactions)
+                    {
+                        <tr class="@(transaction.Type == TransactionMode.DEPOSIT ? "table-success" : "table-danger")">
+                            <td>@transaction.Type</td>
+                            <td class="text-end">@transaction.MoneyCurrency.ToString() VND</td>
+                            <td class="text-end">@transaction.TransactionTime</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<WalletForm IsVisible="@showForm" Mode="@formMode" OnClose="CloseForm" OnSubmit="AddNewTransaction" />
+
+@code {
+    private string message = "";
+    private bool showNotify=false;
+    private bool hasError = false;
+    @* VND *@
+    private int moneyCurrency=0;
+
+    private bool showForm;
+    private TransactionMode formMode = TransactionMode.DEPOSIT;
+
+    private List<WalletTransaction> transactions = new List<WalletTransaction>();
+    private async Task AddNewTransaction(int currency){
+        if(formMode==TransactionMode.WITHDRAW&&!CheckCanWithdraw(currency)){
+            ShowNotify("Cannot withdraw more than your current amout",true);
+            return;
+        }
+
+        WalletTransaction transaction= new WalletTransaction(formMode,currency,DateTime.Now.ToString());
+        Console.WriteLine($"transaction: {transaction.Type}, {transaction.MoneyCurrency}, {transaction.TransactionTime}");
+        transactions.Add(transaction);
+
+        switch(formMode){
+            case TransactionMode.DEPOSIT:
+                moneyCurrency+=currency;
+                ShowNotify("deposit successfully",false);
+                break;
+            case TransactionMode.WITHDRAW:
+                moneyCurrency-=currency;
+                ShowNotify("withdraw successfully",false);
+                break;
+                
+            default:
+                break;
+        }
+
+    }
+    private bool CheckCanWithdraw(int currency){
+        if(moneyCurrency<currency){
+            return false;
+        }
+        return true;
+    }
+    private void ShowNotify(string mess, bool isError){
+        showNotify=true;
+        message=mess;
+        hasError=isError;
+    }
+
+     private void ResetMessage()
+    {
+        showNotify=false;
+        message = "";
+    }
+    private void OpenDepositForm()
+    {
+        
+        ResetMessage();
+        formMode = TransactionMode.DEPOSIT;
+        showForm = true;
+    }
+
+    private void OpenWithdrawForm()
+    {
+        formMode = TransactionMode.WITHDRAW;
+        showForm = true;
+    }
+
+    private void CloseForm()
+    {
+        showForm = false;
+    }
+
+
+}
